@@ -1,0 +1,20 @@
+{
+  "name": "projexion",
+  "description": "Query and act on your Projexion projects, dashboards, calculations and knowledgebase from Claude.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Projexion",
+    "email": "support@projexion.io",
+    "url": "https://projexion.io"
+  },
+  "homepage": "https://projexion.io",
+  "repository": "https://github.com/PROJEXION/projexion-mcp",
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": [
+    "projexion",
+    "construction",
+    "project-management",
+    "dashboards",
+    "graphql"
+  ]
+}

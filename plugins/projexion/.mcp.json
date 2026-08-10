@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "projexion": {
+      "type": "http",
+      "url": "https://api.projexion.io/api/mcp"
+    }
+  }
+}
