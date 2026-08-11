@@ -6,7 +6,7 @@
   </picture>
 </p>
 
-<p align="center"><strong>Risk intelligence for general contractors — now inside Claude.</strong></p>
+<p align="center"><strong>Risk intelligence for general contractors — now inside your AI assistant.</strong></p>
 
 <p align="center">
   <a href="https://projexion.io">projexion.io</a> ·
@@ -26,7 +26,7 @@ No migrations. No retraining. Your team keeps working the same way.
 
 ## What this repository is
 
-The Claude Code plugin for Projexion. Installing it connects Claude to your Projexion account through our hosted MCP server, so you can ask about your portfolio in the same place you already work — and have Claude read the data, run the calculations, and make the changes for you.
+Projexion's hosted [Model Context Protocol](https://modelcontextprotocol.io) server, packaged as a Claude Code plugin. MCP is an open standard, so the server is not tied to one model or one vendor: connect it to Claude, to ChatGPT, to Gemini, or to whatever your team runs in Cursor, VS Code, Windsurf or Zed. The assistant then reads your portfolio, runs the calculations, and makes the changes for you — in the place you already work.
 
 > "Which projects slipped this month, and what changed in the schedule?"
 >
@@ -35,6 +35,10 @@ The Claude Code plugin for Projexion. Installing it connects Claude to your Proj
 > "Build me a dashboard tracking open RFIs by subcontractor."
 
 ## Install
+
+### Claude Code
+
+The plugin in this repository is the one-command path:
 
 ```
 /plugin marketplace add PROJEXION/projexion-mcp
@@ -46,15 +50,15 @@ The Claude Code plugin for Projexion. Installing it connects Claude to your Proj
 
 See [`plugins/projexion/README.md`](plugins/projexion/README.md) for the full tool list.
 
-## Use the server without the plugin
+### Any other MCP client
 
-Any MCP client that speaks Streamable HTTP with OAuth can connect directly:
+Plugins are a Claude Code feature; the server behind them is plain MCP. Point any client that speaks Streamable HTTP with OAuth at the same endpoint and you get the identical tools:
 
 ```
-claude mcp add --transport http projexion https://api.projexion.io/api/mcp
+https://api.projexion.io/api/mcp
 ```
 
-Or in `.mcp.json`:
+Most clients take that URL in a JSON config:
 
 ```json
 {
@@ -67,9 +71,17 @@ Or in `.mcp.json`:
 }
 ```
 
+Some spell the transport `streamable-http` rather than `http`, and a few still expect the server entry under a different top-level key — check your client's own MCP documentation for where the file lives. Claude Code also has a one-liner:
+
+```
+claude mcp add --transport http projexion https://api.projexion.io/api/mcp
+```
+
+Whichever client you use, the first call triggers the same browser login. No API key to issue, paste or rotate.
+
 ## Security
 
-OAuth 2.1 with PKCE and dynamic client registration — no token to paste, and no secret in this repository. Every tool call re-authenticates and re-checks your own user's permissions server-side against the account it resolves to, so Claude can never reach further than you can. Projexion is SOC 2 Type II compliant; see [trust.projexion.io](https://trust.projexion.io).
+OAuth 2.1 with PKCE and dynamic client registration — no token to paste, and no secret in this repository. Every tool call re-authenticates and re-checks your own user's permissions server-side against the account it resolves to, so no assistant, whichever model is behind it, can reach further than you can. Projexion is SOC 2 Type II compliant; see [trust.projexion.io](https://trust.projexion.io).
 
 ## Repository layout
 

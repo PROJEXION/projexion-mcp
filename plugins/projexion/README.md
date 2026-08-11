@@ -2,7 +2,9 @@
 
 # Projexion plugin
 
-Connects Claude to [Projexion](https://projexion.io) — risk intelligence for general contractors — through Projexion's hosted MCP server. Ask about your portfolio, read live dashboards, run calculations, and make changes, without leaving Claude.
+Connects Claude Code to [Projexion](https://projexion.io) — risk intelligence for general contractors — through Projexion's hosted MCP server. Ask about your portfolio, read live dashboards, run calculations, and make changes, without leaving your editor.
+
+This plugin is the Claude Code packaging. The server itself is plain MCP and works the same from any client — Claude, ChatGPT, Gemini, Cursor, VS Code, Windsurf, Zed — as described in the [repository README](../../README.md).
 
 ## Install
 
@@ -19,7 +21,7 @@ Then authenticate:
 
 Pick `projexion` and complete the browser login. You log in with your normal Projexion account, choose which of your accounts the connection may act in, and designate one as the default. The connection can act in exactly the accounts you grant at that screen — no others.
 
-## What Claude can do
+## What the assistant can do
 
 Read and write across your Projexion data, scoped to the permissions of your own user in the selected account:
 
@@ -45,7 +47,7 @@ One more tool exists but is not offered here: `navigate_to` drives the browser t
 
 ## Authentication
 
-OAuth 2.1 with PKCE and dynamic client registration, against `https://api.projexion.io`. Claude discovers the endpoints from `/.well-known/oauth-protected-resource` and `/.well-known/oauth-authorization-server` and runs the flow itself — there is no token to paste and no secret in this repository.
+OAuth 2.1 with PKCE and dynamic client registration, against `https://api.projexion.io`. The client discovers the endpoints from `/.well-known/oauth-protected-resource` and `/.well-known/oauth-authorization-server` and runs the flow itself — there is no token to paste and no secret in this repository.
 
 Tokens are scoped to the account set you grant at consent. Every tool call re-authenticates and re-checks permissions server-side against the resolved account.
 
