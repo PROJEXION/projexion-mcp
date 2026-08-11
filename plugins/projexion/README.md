@@ -1,6 +1,8 @@
+<img src="../../assets/projexion-logo-no-text-purple.svg" alt="" width="56" align="left">
+
 # Projexion plugin
 
-Connects Claude to the [Projexion](https://projexion.io) construction project management platform through Projexion's hosted MCP server.
+Connects Claude to [Projexion](https://projexion.io) — risk intelligence for general contractors — through Projexion's hosted MCP server. Ask about your portfolio, read live dashboards, run calculations, and make changes, without leaving Claude.
 
 ## Install
 
