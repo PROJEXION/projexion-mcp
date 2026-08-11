@@ -7,13 +7,10 @@
     "email": "support@projexion.io",
     "url": "https://projexion.io"
   },
-  "metadata": {
-    "pluginRoot": "./plugins"
-  },
   "plugins": [
     {
       "name": "projexion",
-      "source": "./projexion",
+      "source": "./plugins/projexion",
       "displayName": "Projexion",
       "description": "Query and act on your Projexion projects, dashboards, calculations and knowledgebase from Claude.",
       "version": "0.1.0",
