@@ -21,19 +21,25 @@ Pick `projexion` and complete the browser login. You log in with your normal Pro
 
 Read and write across your Projexion data, scoped to the permissions of your own user in the selected account:
 
-| Tool | What it does |
-| --- | --- |
-| `list_accounts` | Lists the accounts this connection may act in and marks the default. Pass a returned id as `accountId` on any other tool to run it in that account. |
-| `get_graphql_schema` | Returns the GraphQL SDL for named types plus the types they reference, so one call gives a whole shape. |
-| `validate_graphql` | Checks a query or mutation against the schema without running it. |
-| `execute_graphql` | Runs a query or mutation against the Projexion API. Subscriptions are not supported. |
-| `semantic_search` | Finds entities and knowledgebase articles by meaning rather than exact name. |
-| `search_knowledgebase` | Searches the Projexion product knowledgebase for how a feature works. |
-| `list_integrations` | Lists which integrations supply the account's data and which data types each populates. |
-| `run_calculation` | Runs a stored calculation graph and returns its numeric result, optionally scoped to projects and a resolution. |
-| `get_skill` | Returns step-by-step instructions for a Projexion skill (a reusable procedure for a complex task). |
+| Tool | What it does | |
+| --- | --- | --- |
+| `list_accounts` | Lists the accounts this connection may act in and marks the default. Pass a returned id as `accountId` on any other tool to run it in that account. | read-only |
+| `get_graphql_schema` | Returns the GraphQL SDL for named types plus the types they reference, so one call gives a whole shape. | read-only |
+| `validate_graphql` | Checks a query or mutation against the schema without running it. | read-only |
+| `execute_graphql` | Runs a query or mutation against the Projexion API. Subscriptions are not supported. | **writes** |
+| `semantic_search` | Finds entities and knowledgebase articles by meaning rather than exact name. | read-only |
+| `search_knowledgebase` | Searches the Projexion product knowledgebase for how a feature works. | read-only |
+| `list_integrations` | Lists which integrations supply the account's data and which data types each populates. | read-only |
+| `run_calculation` | Runs a stored calculation graph and returns its numeric result, optionally scoped to projects and a resolution. Long runs hand back a `pollId` to fetch the result with. | writes |
+| `get_table_content` | Reads a table or scorecard widget's calculated rows, with their column headers, straight from the render cache — no calculation is triggered. Pages with `offset` / `limit`. | read-only |
+| `get_widget_content` | Reads a widget's rendered content: single numbers, table rows, chart series, and so on. | read-only |
+| `get_skill` | Returns step-by-step instructions for a Projexion skill (a reusable procedure for a complex task). | read-only |
 
-The server also advertises tools that read and drive a live Projexion browser session. They do nothing useful in a client that has no such session.
+Every tool carries MCP annotations — a title plus the read-only / destructive / idempotent hints — so your client can tell which calls need confirming before it makes one. `execute_graphql` is the only one marked destructive: the schema's mutations reach every entity your permissions allow. `run_calculation` writes without destroying (it fills the calculation cache), and the rest change nothing.
+
+Pass `widgetIds` to the two content readers to name the widgets you want, from any dashboard you can access. Omitting `widgetIds` falls back to whatever is on your screen in the Projexion web app, which returns nothing over this connection.
+
+One more tool exists but is not offered here: `navigate_to` drives the browser the user is looking at, and there is none behind an MCP connection, so the server does not advertise it and will not run it.
 
 ## Authentication
 
