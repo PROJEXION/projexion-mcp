@@ -1,9 +1,9 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "projexion",
-  "description": "Plugins that connect Claude to the Projexion construction project management platform.",
+  "description": "Connects your AI assistant to Projexion — risk intelligence for general contractors.",
   "owner": {
-    "name": "Projexion",
+    "name": "Projexion, Inc",
     "email": "support@projexion.io",
     "url": "https://projexion.io"
   },
@@ -12,10 +12,10 @@
       "name": "projexion",
       "source": "./plugins/projexion",
       "displayName": "Projexion",
-      "description": "Query and act on your Projexion projects, dashboards, calculations and knowledgebase from Claude.",
+      "description": "Query and act on your Projexion projects, dashboards, calculations and knowledgebase from your AI assistant.",
       "version": "0.1.0",
       "author": {
-        "name": "Projexion",
+        "name": "Projexion, Inc",
         "email": "support@projexion.io",
         "url": "https://projexion.io"
       },

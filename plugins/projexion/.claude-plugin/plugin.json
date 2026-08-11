@@ -1,9 +1,9 @@
 {
   "name": "projexion",
-  "description": "Query and act on your Projexion projects, dashboards, calculations and knowledgebase from Claude.",
+  "description": "Query and act on your Projexion projects, dashboards, calculations and knowledgebase from your AI assistant.",
   "version": "0.1.0",
   "author": {
-    "name": "Projexion",
+    "name": "Projexion, Inc",
     "email": "support@projexion.io",
     "url": "https://projexion.io"
   },
