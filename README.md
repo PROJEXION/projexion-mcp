@@ -100,7 +100,7 @@ Your assistant shows these names when it asks permission. Every tool carries MCP
 | `get_account_skill` | Lists your company's own report setups, like the job cost report, and loads the one you asked for. | read-only |
 | `read_account_skill_attachment` | Reads a file attached to one of those report setups, such as its template. | read-only |
 | `run_account_skill` | Runs one of your company's built reports for a project or the portfolio and hands back the finished document. | writes |
-| `save_account_skill` | Creates or edits one of your company's report setups. Needs the Management permission. | **writes** |
+| `save_account_skill` | Edits one of your company's existing report setups. Needs the Management permission. | **writes** |
 | `save_account_skill_attachment` | Stores a new file on a report setup. Needs the Management permission. | **writes** |
 | `save_document` | Saves a finished document (a filled report, an export) and returns a download link. | writes |
 | `show_document` | Shows a saved HTML document in the conversation, with print and open-in-tab buttons. | read-only |
