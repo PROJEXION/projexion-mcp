@@ -135,7 +135,7 @@ Users pick up plugin changes with `/plugin marketplace update projexion`.
 
 ## License
 
-The files in this repository are released under the [MIT License](LICENSE). The Projexion name and logos in `assets/` are trademarks of Projexion, Inc and are not covered by it. Use of the Projexion service itself is governed by your agreement with Projexion and the [terms](https://www.projexion.io/terms/).
+The files in this repository are released under the [MIT License](LICENSE). The Projexion name and logos in `assets/` are trademarks of Projexion, Inc and are not covered by it; see [TRADEMARKS.md](TRADEMARKS.md). Use of the Projexion service itself is governed by your agreement with Projexion and the [terms](https://www.projexion.io/terms/).
 
 ## Support
 
