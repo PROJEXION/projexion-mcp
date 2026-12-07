@@ -91,8 +91,8 @@ Your assistant shows these names when it asks permission. Every tool carries MCP
 | `validate_graphql` | Checks a query or mutation against the schema without running it. | read-only |
 | `execute_graphql` | Reads or changes data in your Projexion workspace, like adding a note or updating a dashboard. | **writes** |
 | `find_calculations` | Finds saved calculations by name, many at once. | read-only |
-| `run_calculation` | Runs one saved calculation and returns the number, for every project or just the ones you pick. | writes |
-| `run_calculations` | Runs a batch of saved calculations in one call, optionally split per project. | writes |
+| `run_calculation` | Runs one saved calculation and returns the number, for every project or just the ones you pick. | read-only |
+| `run_calculations` | Runs a batch of saved calculations in one call, optionally split per project. | read-only |
 | `get_table_content` | Reads the rows of a table or scorecard on a dashboard from the numbers already calculated, so nothing has to run again. | read-only |
 | `get_widget_content` | Reads what a dashboard widget shows: a single number, table rows, chart lines. | read-only |
 | `show_widget` | Draws a Projexion chart in the conversation, the way the web app draws it. | read-only |
