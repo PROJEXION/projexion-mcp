@@ -15,6 +15,11 @@
   <a href="https://www.projexion.io/demo/">Book a demo</a>
 </p>
 
+<p align="center">
+  <a href="https://mcptry.com/servers/io.projexion/projexion"><img src="https://mcptry.com/badge/io.projexion/projexion" alt="mcptry"></a>
+  <a href="https://glama.ai/mcp/connectors/io.projexion/projexion"><img src="https://glama.ai/mcp/connectors/io.projexion/projexion/badges/score.svg" alt="Projexion MCP connector – tool definition quality and endpoint health on Glama"></a>
+</p>
+
 ---
 
 Projexion is construction analytics for general contractors: dashboards, KPIs and portfolio risk from Procore, Sage, CMiC, P6 and the rest of your stack. This repository holds the public face of its hosted [Model Context Protocol](https://modelcontextprotocol.io) server: the Claude Code plugin, the MCP Registry entry, and the docs.
