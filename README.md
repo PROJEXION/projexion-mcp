@@ -75,7 +75,7 @@ claude mcp add --transport http projexion https://api.projexion.io/api/mcp
 
 Some clients spell the transport `streamable-http`, and a few expect a different top-level key. Their own MCP docs show where the file lives.
 
-The server is also listed in the official [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.projexion/projexion) as `io.projexion/projexion`; [`server.json`](server.json) is that entry.
+The server is also listed in the official [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.projexion/projexion) as `io.projexion/projexion`; [`server.json`](server.json) is that entry and the source of truth for it. A push to `master` that changes `server.json` publishes it through [`publish-registry.yml`](.github/workflows/publish-registry.yml); bump `version` with every change, since the registry refuses a version it already holds.
 
 ## Tools
 
@@ -124,6 +124,7 @@ Projexion is SOC 2 Type II compliant. See the [Trust Center](https://trust.proje
 
 ```
 server.json                         the MCP Registry entry for io.projexion/projexion
+.github/workflows/                  publishes server.json to the MCP Registry
 .claude-plugin/marketplace.json     Claude Code marketplace: catalog of the plugins below
 plugins/projexion/                  the Claude Code plugin: manifest, MCP server config, docs
 assets/                             brand marks
