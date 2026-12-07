@@ -11,9 +11,9 @@
   },
   "icons": [
     {
-      "src": "https://raw.githubusercontent.com/PROJEXION/projexion-mcp/master/assets/projexion-logo-no-text-purple.svg",
-      "mimeType": "image/svg+xml",
-      "sizes": ["any"]
+      "src": "https://avatars.githubusercontent.com/u/105116220?v=4",
+      "mimeType": "image/png",
+      "sizes": ["460x460"]
     }
   ],
   "remotes": [

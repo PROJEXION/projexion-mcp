@@ -1,0 +1,41 @@
+# Publishes server.json to the official MCP Registry as io.projexion/projexion.
+# The registry refuses a version it already holds, so every change to server.json
+# needs a new "version".
+# Auth is DNS: the projexion.io TXT record holds the public key whose ed25519
+# private key (hex) is the MCP_REGISTRY_PRIVATE_KEY secret.
+name: Publish to MCP Registry
+
+on:
+  push:
+    branches: [master]
+    paths: [server.json]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-registry
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.23
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install mcp-publisher
+        run: |
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}/mcp-publisher_linux_amd64.tar.gz" \
+            | tar xz mcp-publisher
+          ./mcp-publisher --version
+
+      - name: Log in with the projexion.io DNS key
+        env:
+          MCP_REGISTRY_PRIVATE_KEY: ${{ secrets.MCP_REGISTRY_PRIVATE_KEY }}
+        run: ./mcp-publisher login dns --domain projexion.io --private-key "$MCP_REGISTRY_PRIVATE_KEY"
+
+      - name: Publish server.json
+        run: ./mcp-publisher publish
