@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "projexion",
-  "description": "Connects your AI assistant to Projexion — risk intelligence for general contractors.",
+  "description": "Projexion's MCP server for Claude Code: construction analytics for general contractors.",
   "owner": {
     "name": "Projexion, Inc",
     "email": "support@projexion.io",
@@ -12,23 +12,26 @@
       "name": "projexion",
       "source": "./plugins/projexion",
       "displayName": "Projexion",
-      "description": "Query and act on your Projexion projects, dashboards, calculations and knowledgebase from your AI assistant.",
-      "version": "0.1.0",
+      "description": "Ask your Projexion portfolio questions from your AI assistant: read dashboards, run calculations and reports, and update your workspace, under your own permissions.",
+      "version": "0.2.0",
       "author": {
         "name": "Projexion, Inc",
         "email": "support@projexion.io",
         "url": "https://projexion.io"
       },
-      "homepage": "https://projexion.io",
+      "homepage": "https://www.projexion.io/mcp-docs/",
       "repository": "https://github.com/PROJEXION/projexion-mcp",
-      "license": "SEE LICENSE IN LICENSE",
+      "license": "MIT",
       "category": "productivity",
       "keywords": [
         "projexion",
         "construction",
+        "general-contractors",
         "project-management",
         "dashboards",
-        "graphql"
+        "analytics",
+        "procore",
+        "mcp"
       ]
     }
   ]

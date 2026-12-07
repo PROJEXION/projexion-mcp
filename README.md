@@ -6,39 +6,42 @@
   </picture>
 </p>
 
-<p align="center"><strong>Risk intelligence for general contractors — now inside your AI assistant.</strong></p>
+<p align="center"><strong>Ask your portfolio a question from inside your AI assistant.</strong></p>
 
 <p align="center">
-  <a href="https://projexion.io">projexion.io</a> ·
-  <a href="https://app.projexion.io">Sign in</a> ·
-  <a href="https://calendly.com/joe-1155/projexion">Book a demo</a>
+  <a href="https://www.projexion.io/mcp-docs/">MCP docs</a> ·
+  <a href="https://claude.ai/directory/projexion">Add to Claude</a> ·
+  <a href="https://www.projexion.io">projexion.io</a> ·
+  <a href="https://www.projexion.io/demo/">Book a demo</a>
 </p>
 
 ---
 
-## What is Projexion?
+Projexion is construction analytics for general contractors: dashboards, KPIs and portfolio risk from Procore, Sage, CMiC, P6 and the rest of your stack. This repository holds the public face of its hosted [Model Context Protocol](https://modelcontextprotocol.io) server: the Claude Code plugin, the MCP Registry entry, and the docs.
 
-Construction data lives in fourteen different systems. Procore holds the RFIs, Sage holds the cost, P6 holds the schedule, and the number your VP actually asked for lives in a spreadsheet somebody rebuilt last Thursday. Getting a straight answer about a project means chasing exports.
-
-Projexion sits on top of the stack you already run and turns it into one intelligence layer. It connects to Procore, Sage 300 CRE, Autodesk, P6 and Excel, keeps itself in sync nightly, and hands your team finished output — live dashboards, portfolio-wide calculations, and Argus, the morning briefing that watches every project's metrics overnight and tells each person the five to ten things worth acting on today.
-
-No migrations. No retraining. Your team keeps working the same way.
-
-## What this repository is
-
-Projexion's hosted [Model Context Protocol](https://modelcontextprotocol.io) server, packaged as a Claude Code plugin. MCP is an open standard, so the server is not tied to one model or one vendor: connect it to Claude, to ChatGPT, to Gemini, or to whatever your team runs in Cursor, VS Code, Windsurf or Zed. The assistant then reads your portfolio, runs the calculations, and makes the changes for you — in the place you already work.
+Connect Claude, ChatGPT, Cursor, or whatever AI assistant your team already uses, and it can read your dashboards, run your calculations, and update your Projexion workspace. You sign in with your normal Projexion account, and the assistant sees exactly what you see.
 
 > "Which projects slipped this month, and what changed in the schedule?"
 >
-> "Pull the cost-to-complete for the Riverside job and compare it to last quarter."
+> "Pull cost-to-complete for the Riverside job and compare it to last quarter."
 >
-> "Build me a dashboard tracking open RFIs by subcontractor."
+> "Read the margin table off our portfolio overview and tell me what moved."
 
-## Install
+The full guide, with screenshots and the questions people ask before they connect, is at **[projexion.io/mcp-docs](https://www.projexion.io/mcp-docs/)**.
 
-### Claude Code
+## Connect
 
-The plugin in this repository is the one-command path:
+One endpoint works in every MCP client:
+
+```
+https://api.projexion.io/api/mcp
+```
+
+The first call opens a normal Projexion browser login. Sign in as yourself, choose which of your Projexion accounts the connection may work in, and set one as the default. There's no API key to copy around.
+
+**Claude (web and desktop).** Open [claude.ai/directory/projexion](https://claude.ai/directory/projexion) and add it, or go to Settings → Connectors → Add custom connector and paste the URL above.
+
+**Claude Code, as a plugin.**
 
 ```
 /plugin marketplace add PROJEXION/projexion-mcp
@@ -46,19 +49,13 @@ The plugin in this repository is the one-command path:
 /mcp
 ```
 
-`/mcp` opens the browser login. You sign in with your Projexion account, select which of your accounts the connection may act in, and pick a default. It can act in exactly the accounts you grant there — no others.
-
-See [`plugins/projexion/README.md`](plugins/projexion/README.md) for the full tool list.
-
-### Any other MCP client
-
-Plugins are a Claude Code feature; the server behind them is plain MCP. Point any client that speaks Streamable HTTP with OAuth at the same endpoint and you get the identical tools:
+**Claude Code, as a plain server.**
 
 ```
-https://api.projexion.io/api/mcp
+claude mcp add --transport http projexion https://api.projexion.io/api/mcp
 ```
 
-Most clients take that URL in a JSON config:
+**Any other MCP client** (ChatGPT, Gemini, Cursor, VS Code, Windsurf, Zed, ...):
 
 ```json
 {
@@ -71,39 +68,75 @@ Most clients take that URL in a JSON config:
 }
 ```
 
-Some spell the transport `streamable-http` rather than `http`, and a few still expect the server entry under a different top-level key — check your client's own MCP documentation for where the file lives. Claude Code also has a one-liner:
+Some clients spell the transport `streamable-http`, and a few expect a different top-level key. Their own MCP docs show where the file lives.
 
-```
-claude mcp add --transport http projexion https://api.projexion.io/api/mcp
-```
+The server is also listed in the official [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.projexion/projexion) as `io.projexion/projexion`; [`server.json`](server.json) is that entry.
 
-Whichever client you use, the first call triggers the same browser login. No API key to issue, paste or rotate.
+## Tools
 
-## Security
+Your assistant shows these names when it asks permission. Every tool carries MCP annotations (title plus read-only / destructive / idempotent hints), so clients can tell which calls to confirm first. Anything marked **writes** can change something in your Projexion workspace. Nothing writes back to Procore, your ERP, or any other source system: Projexion only reads from those.
 
-OAuth 2.1 with PKCE and dynamic client registration — no token to paste, and no secret in this repository. Every tool call re-authenticates and re-checks your own user's permissions server-side against the account it resolves to, so no assistant, whichever model is behind it, can reach further than you can. Projexion is SOC 2 Type II compliant; see [trust.projexion.io](https://trust.projexion.io).
+| Tool | What it does | Access |
+| --- | --- | --- |
+| `list_accounts` | Lists the Projexion accounts this connection can work in, and which one is the default. Pass a returned id as `accountId` on any other tool. | read-only |
+| `semantic_search` | Finds projects, dashboards, calculations, and help articles by what you mean rather than the exact name. | read-only |
+| `search_knowledgebase` | Searches Projexion's help articles for how a feature works. | read-only |
+| `list_integrations` | Lists which connected systems supply your data, and what each one brings in. | read-only |
+| `get_graphql_schema` | Looks up how Projexion's data is laid out, for named types and everything they reference. | read-only |
+| `validate_graphql` | Checks a query or mutation against the schema without running it. | read-only |
+| `execute_graphql` | Reads or changes data in your Projexion workspace, like adding a note or updating a dashboard. | **writes** |
+| `find_calculations` | Finds saved calculations by name, many at once. | read-only |
+| `run_calculation` | Runs one saved calculation and returns the number, for every project or just the ones you pick. | writes |
+| `run_calculations` | Runs a batch of saved calculations in one call, optionally split per project. | writes |
+| `get_table_content` | Reads the rows of a table or scorecard on a dashboard from the numbers already calculated, so nothing has to run again. | read-only |
+| `get_widget_content` | Reads what a dashboard widget shows: a single number, table rows, chart lines. | read-only |
+| `show_widget` | Draws a Projexion chart in the conversation, the way the web app draws it. | read-only |
+| `get_skill` | Gets step-by-step instructions for a bigger task, like building a dashboard or an Argus monitor. | read-only |
+| `get_account_skill` | Lists your company's own report setups, like the job cost report, and loads the one you asked for. | read-only |
+| `read_account_skill_attachment` | Reads a file attached to one of those report setups, such as its template. | read-only |
+| `run_account_skill` | Runs one of your company's built reports for a project or the portfolio and hands back the finished document. | writes |
+| `save_account_skill` | Creates or edits one of your company's report setups. Needs the Management permission. | **writes** |
+| `save_account_skill_attachment` | Stores a new file on a report setup. Needs the Management permission. | **writes** |
+| `save_document` | Saves a finished document (a filled report, an export) and returns a download link. | writes |
+| `show_document` | Shows a saved HTML document in the conversation, with print and open-in-tab buttons. | read-only |
+| `suggest_follow_ups` | Offers up to three concrete next steps at the end of a task. | read-only |
+
+`widget_view_graphql` is also listed. It is internal to the chart view that `show_widget` draws, which uses it to load its own data, and is not meant to be called from a conversation.
+
+**Long calculations.** A calculation across the whole portfolio can take a while. If it isn't done in 30 seconds, `run_calculation` returns a `pollId`, and the assistant checks back with it instead of holding the request open. Each answer comes back in one piece, with no progress stream, which keeps it working the same way in every client.
+
+## Access and security
+
+- OAuth 2.1 with PKCE and dynamic client registration. The client discovers the endpoints from `/.well-known/oauth-protected-resource` and runs the flow itself, so there's no token to paste and no secret in this repository.
+- Listing the tools needs no login, so directories and clients can see what the server offers. Calling any tool does.
+- The connection works only in the accounts you grant at the consent screen.
+- Every call re-checks your own permissions for the account it works in. If you can't see a project, dashboard, or cost figure in Projexion, neither can the assistant, whichever AI is behind it.
+- An active Projexion account is the only requirement: no paid add-on and no admin role. MCP access is included in every plan.
+
+Projexion is SOC 2 Type II compliant. See the [Trust Center](https://trust.projexion.io), the [privacy policy](https://www.projexion.io/privacy/) and the [terms](https://www.projexion.io/terms/).
 
 ## Repository layout
 
 ```
-.claude-plugin/marketplace.json     catalog of the plugins below
-plugins/projexion/                  the plugin: manifest, MCP server config, docs
+server.json                         the MCP Registry entry for io.projexion/projexion
+.claude-plugin/marketplace.json     Claude Code marketplace: catalog of the plugins below
+plugins/projexion/                  the Claude Code plugin: manifest, MCP server config, docs
 assets/                             brand marks
 ```
 
-Validate changes before pushing:
+Validate plugin changes before pushing:
 
 ```
 claude plugin validate .
 claude plugin validate ./plugins/projexion
 ```
 
-Users pick up changes with `/plugin marketplace update projexion`.
+Users pick up plugin changes with `/plugin marketplace update projexion`.
 
-## Privacy
+## License
 
-The server reads and writes your Projexion data on your behalf, scoped to the accounts you grant at consent and to your user's permissions in each. See the [Projexion privacy policy](https://projexion.io/privacy).
+The files in this repository are released under the [MIT License](LICENSE). The Projexion name and logos in `assets/` are trademarks of Projexion, Inc and are not covered by it. Use of the Projexion service itself is governed by your agreement with Projexion and the [terms](https://www.projexion.io/terms/).
 
 ## Support
 
-[support@projexion.io](mailto:support@projexion.io) · [contact@projexion.io](mailto:contact@projexion.io)
+Email [contact@projexion.io](mailto:contact@projexion.io) or ask your Projexion contact directly.
