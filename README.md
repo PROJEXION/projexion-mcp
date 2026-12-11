@@ -90,7 +90,8 @@ Your assistant shows these names when it asks permission. Every tool carries MCP
 | `list_integrations` | Lists which connected systems supply your data, and what each one brings in. | read-only |
 | `get_graphql_schema` | Looks up how Projexion's data is laid out, for named types and everything they reference. | read-only |
 | `validate_graphql` | Checks a query or mutation against the schema without running it. | read-only |
-| `execute_graphql` | Reads or changes data in your Projexion workspace, like adding a note or updating a dashboard. | **writes** |
+| `read_graphql` | Reads data from your Projexion workspace with a GraphQL query. Refuses mutations. | read-only |
+| `write_graphql` | Changes data in your Projexion workspace with a GraphQL mutation, like adding a note or updating a dashboard. Needs write access. | **writes** |
 | `find_calculations` | Finds saved calculations by name, many at once. | read-only |
 | `run_calculation` | Runs one saved calculation and returns the number, for every project or just the ones you pick. | writes |
 | `run_calculations` | Runs a batch of saved calculations in one call, optionally split per project. | writes |
@@ -116,6 +117,7 @@ Your assistant shows these names when it asks permission. Every tool carries MCP
 - OAuth 2.1 with PKCE and dynamic client registration. The client discovers the endpoints from `/.well-known/oauth-protected-resource` and runs the flow itself, so there's no token to paste and no secret in this repository.
 - Listing the tools needs no login, so directories and clients can see what the server offers. Calling any tool does.
 - The connection works only in the accounts you grant at the consent screen.
+- At the consent screen you also choose read-only or read and write access (`projexion.read`, `projexion.write`). A read-only connection does not see the tools that write and cannot call them.
 - Every call re-checks your own permissions for the account it works in. If you can't see a project, dashboard, or cost figure in Projexion, neither can the assistant, whichever AI is behind it.
 - An active Projexion account is the only requirement: no paid add-on and no admin role. MCP access is included in every plan.
 
