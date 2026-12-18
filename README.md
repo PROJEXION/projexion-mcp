@@ -100,10 +100,15 @@ Your assistant shows these names when it asks permission. Every tool carries MCP
 | `show_widget` | Draws a Projexion chart in the conversation, the way the web app draws it. | read-only |
 | `get_skill` | Gets step-by-step instructions for a bigger task, like building a dashboard or an Argus monitor. | read-only |
 | `get_account_skill` | Lists your company's own report setups, like the job cost report, and loads the one you asked for. | read-only |
-| `read_account_skill_attachment` | Reads a file attached to one of those report setups, such as its template. | read-only |
-| `run_account_skill` | Runs one of your company's built reports for a project or the portfolio and hands back the finished document. | writes |
-| `save_account_skill` | Edits one of your company's existing report setups. Needs the Management permission. | **writes** |
-| `save_account_skill_attachment` | Stores a new file on a report setup. Needs the Management permission. | **writes** |
+| `read_account_skill_attachment` | Reads a reference file attached to one of those report setups. | read-only |
+| `run_account_skill` | Runs one of your company's published reports for a project or the portfolio and hands back the finished document. It can also do a test run of a draft. | writes |
+| `save_account_skill` | Edits the name, description, or instructions of one of your company's report setups. Needs the Account skills permission. | **writes** |
+| `save_account_skill_attachment` | Adds a reference file to a report setup. Needs the Account skills permission. | **writes** |
+| `read_report_template` | Reads a report's layout, section by section, and where each figure on it comes from. | read-only |
+| `edit_report_template` | Changes the layout of a web-page report: headings, text, tables, or the order things come in. Changes stay in a draft until someone publishes them. | **writes** |
+| `edit_report_workbook` | Changes cells and rows in an Excel report's draft. | **writes** |
+| `save_report_template_setup` | Sets which calculations, dashboard tables, and project fields feed a report's draft, and what the AI should write in it. | **writes** |
+| `publish_report_template` | Makes a report's draft the version everyone gets from the next run on. | **writes** |
 | `save_document` | Saves a finished document (a filled report, an export) and returns a download link. | writes |
 | `show_document` | Shows a saved HTML document in the conversation, with print and open-in-tab buttons. | read-only |
 | `suggest_follow_ups` | Offers up to three concrete next steps at the end of a task. | read-only |
