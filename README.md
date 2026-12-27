@@ -19,7 +19,9 @@
   <a href="https://mcptry.com/servers/io.projexion/projexion"><img src="https://mcptry.com/badge/io.projexion/projexion" alt="mcptry"></a>
   <a href="https://glama.ai/mcp/connectors/io.projexion/projexion"><img src="https://glama.ai/mcp/connectors/io.projexion/projexion/badges/score.svg" alt="Projexion MCP connector – tool definition quality and endpoint health on Glama"></a>
   <a href="https://mcp.so/servers/projexion"><img src="https://img.shields.io/badge/mcp.so-listed-6C4CF1" alt="Projexion on mcp.so"></a>
-</p>
+    <a href="https://mcprush.com/to/projexion-mcp?ref=badge"><img src="https://mcprush.com/badge/projexion-mcp/score.svg" alt="Projexion on mcprush"></a>
+
+++</p>
 
 ---
 
